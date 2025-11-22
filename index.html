@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>SVG Mask animation with mouse tracking</title>
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+
+</head>
+
+<body>
+  <style>
+    :root {
+      --gradient: linear-gradient(to bottom right, #8a2387, #e94057, #f27121);
+      --pattern: url("https://assets.codepen.io/1753016/lw-pattern.svg");
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    section {
+      height: 100%;
+      background-color: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pattern {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      mask-image: var(--pattern);
+      -webkit-mask-image: var(--pattern);
+      mask-size: auto 20%;
+      -webkit-mask-size: auto 20%;
+      mask-position: center;
+      -webkit-mask-position: center;
+      overflow: hidden;
+    }
+
+    .pattern .glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 25rem;
+      width: 25rem;
+      background-image: var(--gradient);
+      filter: blur(3rem);
+      transform: scale3D(0, 0, 0) translate3D(-50%, -50%, 0);
+      transition: transform 1s ease;
+      border-radius: 50%;
+      pointer-events: none;
+      transform-origin: top left;
+    }
+
+    .pattern:hover .glow {
+      transform: scale3D(1, 1, 1) translate3D(-50%, -50%, 0);
+    }
+
+    h1 {
+      position: relative;
+      color: #fff;
+    }
+  </style>
+  <section>
+
+    <div class="pattern">
+      <div class="glow"></div>
+    </div>
+
+    <h1>DIGI VIEW</h1>
+  </section>
+  <script>
+    const glow = document.querySelector('.glow');
+
+    window.addEventListener('mousemove', e => {
+      console.log(e);
+      glow.style.left = `${e.pageX}px`;
+      glow.style.top = `${e.pageY}px`;
+    });
+  </script>
+
+</body>
+
+</html>
